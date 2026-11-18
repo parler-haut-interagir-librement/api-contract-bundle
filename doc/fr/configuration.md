@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=fe7061d6dd1931011a551f79b170af380dfbebd425a7d904ba132cb00e58c0ba -->
+<!-- phil-dev source-sha256=07c53e4a677aeedad010aae483ebd4033f12585b09a418506cd99687208ea829 -->
 # Configuration
 
 ```yaml
@@ -16,7 +16,8 @@ phil_api_contract:
         # after a process died before its response. Longer than the slowest request. 300 by default.
         reservation_ttl: 300
         # What an #[Idempotent] endpoint does with a caller that is neither a user nor a client: "refuse" answers a
-        # 403 problem; "ip" scopes it by its address, shared by every caller behind that address. "refuse" by default.
+        # 403 problem; "ip" scopes it by its address, shared by every caller behind that address. "refuse" by default;
+        # a controller's #[Idempotent(anonymous: …)] replaces it.
         anonymous: refuse
         # The attribute of the security token that names the API client, part of the scope of a key; null reads
         # none. "client_id" by default.
@@ -30,6 +31,14 @@ phil_api_contract:
         cache_pool: ~
         # The lock factory that makes a reservation in the cache pool atomic, on a store shared by every server.
         lock_factory: lock.factory
+        messenger:
+            # Adds TenantIdempotencyScopeMiddleware, which puts the tenant of a received message into the scope of
+            # its IdempotencyStamp, to the buses, before the idempotency middleware. Needs PhilTenancyBundle.
+            # False by default.
+            tenant_scope: false
+            # The buses the middleware is added to. None by default: every bus whose middleware holds the
+            # IdempotencyMiddleware of phil/idempotency.
+            buses: []
     verification:
         # The OpenAPI document phil:api-contract:verify reads when none is named. Null by default.
         document: '%kernel.project_dir%/openapi.yaml'
@@ -42,9 +51,10 @@ phil_api_contract:
 ```
 
 `idempotency.ttl: 0` et `idempotency.reservation_ttl: 0` sont refusés à la construction du conteneur, tout comme une clé
-que le bundle ne connaît pas, un `idempotency.anonymous` autre que `refuse` ou `ip`, et un `verification.level` ou un
-`verification.fail_on` hors de ses valeurs ; `#[Idempotent(ttl: 0)]`, ou un `ttl` négatif, l'est aussi à la lecture de
-l'attribut. Un identifiant de `verification.skip` qu'aucune règle ne porte fait échouer la construction du vérificateur.
+que le bundle ne connaît pas, un `idempotency.anonymous` autre que `refuse` ou `ip`, un `verification.level` ou un
+`verification.fail_on` hors de ses valeurs, et `idempotency.messenger.tenant_scope: true` sans `PhilTenancyBundle` ;
+`#[Idempotent(ttl: 0)]`, un `ttl` négatif, ou un `#[Idempotent(anonymous: …)]` autre que `refuse` ou `ip`, l'est aussi à
+la lecture de l'attribut. Un identifiant de `verification.skip` qu'aucune règle ne porte fait échouer la construction du vérificateur.
 
 ## Les services
 
@@ -56,6 +66,7 @@ l'attribut. Un identifiant de `verification.skip` qu'aucune règle ne porte fait
 | `Phil\ApiContractBundle\Infrastructure\Http\IdempotencyTenantResolver` | Un alias de `ActiveTenantResolver`, sur le `TenantContext` de `phil/tenancy-bundle` quand il est installé |
 | `Phil\ApiContractBundle\Infrastructure\Http\IdempotencyClientResolver` | Un alias de `TokenAttributeClientResolver`, sur le jeton de sécurité et `idempotency.client_attribute` |
 | `IdempotencyListener` | Sur `kernel.controller_arguments` à -10100, après les écouteurs des attributs du contrôleur, et sur `kernel.response` |
+| `TenantIdempotencyScopeMiddleware` | Un middleware de Messenger, quand `idempotency.messenger.tenant_scope` est vrai : étiqueté `messenger.middleware` pour les bus de `idempotency.messenger.buses`, avant le middleware d'idempotence |
 | `DeprecationObservingHttpClient` | Décore `http_client`, s'il existe |
 | `Phil\ApiContract\OpenApi\ContractVerifier` | Public ; construit par `ContractVerifierFactory` à partir des règles de la bibliothèque, des services étiquetés `phil_api_contract.openapi_rule` et de `verification.skip` |
 | `DeprecationsCommand`, `VerifyCommand` | `phil:api-contract:deprecations` et `phil:api-contract:verify`, quand Symfony Console est installé |
@@ -63,9 +74,11 @@ l'attribut. Un identifiant de `verification.skip` qu'aucune règle ne porte fait
 Chaque service qui implémente `Phil\ApiContract\Contract\OpenApiRule` reçoit l'étiquette
 `phil_api_contract.openapi_rule` par autoconfiguration.
 
-Le bundle ajoute aussi une passe de compilation, `CheckDeprecatedEndpoints`, qui construit chaque
+Le bundle ajoute aussi deux passes de compilation : `CheckDeprecatedEndpoints`, qui construit chaque
 `#[DeprecatedEndpoint]` des services étiquetés `controller.service_arguments` et fait échouer la construction sur un
-attribut qui ne peut pas être envoyé.
+attribut qui ne peut pas être envoyé ; et `AddTenantIdempotencyScopeMiddleware`, qui ajoute la portée de locataire des
+messages aux bus avant que Messenger lise leur middleware, et fait échouer la construction sur un bus de
+`idempotency.messenger.buses` que l'application n'a pas.
 
 ## Remplacer un port
 

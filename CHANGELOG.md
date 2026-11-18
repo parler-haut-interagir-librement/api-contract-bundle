@@ -4,6 +4,27 @@ All notable changes to `phil/api-contract-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-11-18
+
+The next version is 0.3.1-alpha: anonymous callers can be accepted per endpoint, and the keys of Messenger messages can
+be scoped to their tenant.
+
+### Added
+
+- `Idempotent::$anonymous`: `#[Idempotent(anonymous: 'ip')]`, or `'refuse'`, or a case of `AnonymousCallers`,
+  replaces `idempotency.anonymous` for one endpoint; another string is refused. The listener hands it to the scope
+  resolver in the request attribute `IdempotencyListener::ANONYMOUS_CALLERS`.
+- `Infrastructure\Messenger\TenantIdempotencyScopeMiddleware` and `TenantScopedIdempotencyStamp`, and the option
+  `idempotency.messenger.tenant_scope`, false by default and refused without `PhilTenancyBundle`: the tenant of a
+  received message's `TenantStamp` in the scope of its `IdempotencyStamp`, so that two tenants sending the same key
+  are both handled and a replay once. `symfony/messenger` is suggested.
+- `idempotency.messenger.buses` and the compiler pass `AddTenantIdempotencyScopeMiddleware`: with
+  `tenant_scope`, the bundle tags `TenantIdempotencyScopeMiddleware` `messenger.middleware` for every bus whose
+  middleware holds the `IdempotencyMiddleware` of `phil/idempotency`, or for the buses named, before that middleware
+  and after the `TenantMiddleware` of `phil/tenancy-bundle`; a bus that lists it already keeps it once, where its
+  configuration puts it, and a bus named that does not exist fails the build.
+- The documentation of anonymous callers per endpoint and their trade-offs, and of the keys of messages per tenant.
+
 ## 0.3.0-alpha - 2026-11-17
 
 The next version is 0.3.0-alpha: idempotency keys are scoped by tenant, API client and user, anonymous callers are
