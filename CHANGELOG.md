@@ -4,9 +4,28 @@ All notable changes to `phil/api-contract-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.2-alpha - 2026-11-25
+
+### Added
+
+- Under `problem_details.paths`, an `OptimisticLockException` of Doctrine, thrown or wrapped up to eight levels deep,
+  is answered with a `409` problem of the stable type `urn:phil:problem:write-conflict`
+  (`ProblemDetailsListener::WRITE_CONFLICT_TYPE`), in debug too, without the entity nor its versions; it was a `500`.
+  `doctrine/orm` joins `suggest`.
+### Changed
+
+- The development requirements ask for the latest minor of each dependency (`doctrine/orm` 3.8, `doctrine/dbal` 4.6,
+  `doctrine/doctrine-bundle` 3.4, `symfony/http-client-contracts` 3.8).
+
+### Fixed
+
+- The compiler pass that adds the tenant scope of the idempotency keys to the middleware of each bus runs before the
+  one of `symfony/messenger`, which Symfony 8.2.0-RC1 registers in its own bundle at the default priority, so the
+  buses keep that middleware.
+
 ## 0.3.1-alpha - 2026-11-18
 
-The next version is 0.3.1-alpha: anonymous callers can be accepted per endpoint, and the keys of Messenger messages can
+Anonymous callers can be accepted per endpoint, and the keys of Messenger messages can
 be scoped to their tenant.
 
 ### Added
@@ -27,7 +46,7 @@ be scoped to their tenant.
 
 ## 0.3.0-alpha - 2026-11-17
 
-The next version is 0.3.0-alpha: idempotency keys are scoped by tenant, API client and user, anonymous callers are
+Idempotency keys are scoped by tenant, API client and user, anonymous callers are
 refused, and a replay runs the controller's access checks first. See
 [Upgrading from 0.2](doc/idempotency.md#upgrading-from-02).
 
