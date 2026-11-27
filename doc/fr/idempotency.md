@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6c5fec9d404a041765f51efd44fa50a2d07a610c33c08cabfcfb1338c65e64ed -->
+<!-- phil-dev source-sha256=0831bc4ebfc4da5e64e2b2ef6554a2d419fa5877597571e04339b7b4860845d6 -->
 # Idempotence
 
 Un contrôleur marqué `#[Idempotent]` exige un en-tête `Idempotency-Key` et s'exécute une fois par clé : une nouvelle
@@ -40,6 +40,10 @@ d'écrire — et son client reçoit un problème `409` intitulé `IdempotencyLis
 nouvelle tentative lise l'issue de la requête qui tient la clé.
 
 Seuls le statut, le corps et `idempotency.replayed_headers` sont conservés.
+
+Une requête que traite API Platform — celle qui porte l'attribut `_api_resource_class` ou `_api_operation` — est laissée
+telle quelle, même si son contrôleur porte `#[Idempotent]` : aucune clé n'est lue, réservée ni rejouée pour elle. La
+garde couvre les contrôleurs de l'application, sous `/api` ou ailleurs.
 
 ## Les contrôles d'accès avant le rejeu
 
@@ -161,14 +165,19 @@ phil_api_contract:
     idempotency:
         messenger:
             tenant_scope: true
-            # buses: [messenger.bus.default]   # every bus of the idempotency middleware when left out
+            # buses: [messenger.bus.default]   # every bus when left out
 ```
 
-Le middleware va sur les bus que nomme `idempotency.messenger.buses` ou, si elle n'en nomme aucun, sur chaque bus dont
-le middleware contient l'`IdempotencyMiddleware` de `phil/idempotency`. Le bundle l'étiquette `messenger.middleware`
-pour chacun d'eux, avant `IdempotencyMiddleware` et après le `TenantMiddleware` de `phil/tenancy-bundle`, et Messenger
-le place parmi les middleware du bus, devant ceux qui envoient et traitent le message. Un bus nommé que l'application
-n'a pas fait échouer la construction, en nommant les bus qu'elle a.
+Le middleware porte l'attribut de Messenger `#[AsMessageMiddleware(bus: '*', before: IdempotencyMiddleware::class,
+after: TenantMiddleware::class)]`. Quand `idempotency.messenger.buses` ne nomme aucun bus, le bundle l'enregistre
+autoconfiguré, et l'attribut le met sur chaque bus, avant l'`IdempotencyMiddleware` de `phil/idempotency` et après le
+`TenantMiddleware` de `phil/tenancy-bundle` ; Messenger le place parmi les middleware de chaque bus, devant ceux qui
+envoient et traitent le message. Une enveloppe sans `IdempotencyStamp` le traverse intacte : un bus qui ne déduplique
+jamais ne paie qu'un appel de méthode.
+
+Quand `idempotency.messenger.buses` nomme des bus, le middleware ne va que sur ceux-là : le bundle l'étiquette
+`messenger.middleware` pour chacun d'eux, avec les mêmes `before` et `after`. Un bus nommé que l'application n'a pas
+fait échouer la construction, en nommant les bus qu'elle a.
 
 Un bus dont la configuration liste déjà le middleware le garde là où la configuration le met, et il n'est jamais
 ajouté deux fois : la voie manuelle reste, pour un bus dont l'application écrit l'ordre en entier :
