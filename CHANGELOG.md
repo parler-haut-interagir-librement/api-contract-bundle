@@ -1,8 +1,28 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/api-contract-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.4-alpha - 2026-12-08
+
+### Added
+
+- `idempotency.max_body_bytes`, 1 to 67108864, 1048576 by default: the largest body of an `#[Idempotent]` request.
+
+### Changed
+
+- The development requirements add `symfony/browser-kit` 8.2, for the test client the functional suite signs a user in
+  with on the stateless firewall.
+
+### Security
+
+- `IdempotencyListener` reads the body it fingerprints with `RequestBody::read()` of phil/safe-http, to
+  `idempotency.max_body_bytes` and no further: a longer body is a `413` problem, `BODY_TOO_LARGE`, before a byte is read
+  when its `Content-Length` says so, and no key is reserved. The whole body was read into memory first, however long,
+  before the controller ran. Requires `phil/safe-http` 0.3.0-alpha.
 
 ## 0.3.3-alpha - 2026-11-27
 
@@ -39,7 +59,7 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 ### Fixed
 
 - The compiler pass that adds the tenant scope of the idempotency keys to the middleware of each bus runs before the
-  one of `symfony/messenger`, which Symfony 8.2.0-RC1 registers in its own bundle at the default priority, so the
+  one of `symfony/messenger`, which Symfony 8.2 registers in its own bundle at the default priority, so the
   buses keep that middleware.
 
 ## 0.3.1-alpha - 2026-11-18
