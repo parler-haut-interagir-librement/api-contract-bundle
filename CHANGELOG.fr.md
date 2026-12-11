@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2ce811e655aa164fdef2b562028bca4c7f8a6e8c9e54920cbd992f57a627bcfd -->
+<!-- phil-dev source-sha256=b987ef197d7764f6275801c4d8518aa8d17004993b1ba0f77a25f8c115b93553 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,13 @@ Tous les changements notables de `phil/api-contract-bundle` sont consignés dans
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.5-alpha - 2026-12-11
 
-La prochaine version est la 0.3.4-alpha.
+### Modifié
+
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+
+## 0.3.4-alpha - 2026-12-08
 
 ### Ajouté
 
