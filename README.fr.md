@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=fcc4e693e2fbab8f51f1f0118fb12057e16036cb190d742bbf51f4e3bd90d822 -->
+<!-- phil-dev source-sha256=f537568926c2c90ce2c1d5dc28614769fb0e2f0aba50e221bf07e2ef98c2e82d -->
 # phil/api-contract-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/api-contract-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/api-contract-bundle)
 
 **Des détails de problème, des requêtes idempotentes rejouées, des avis d'obsolescence et la vérification OpenAPI,
 branchés dans une application Symfony.**
@@ -84,8 +86,8 @@ bin/console phil:api-contract:verify --level=strict
 ## Prérequis
 
 PHP 8.5 ou plus récent ; `phil/api-contract` 0.1 ; `psr/clock` 1.0 ; les composants dependency injection, config, HTTP
-foundation et HTTP kernel de Symfony 8.2. Doctrine DBAL et ORM avec DoctrineBundle, le client HTTP de Symfony, un cache
-PSR-6, PSR-3, Symfony Console, Security et Yaml sont facultatifs.
+foundation et HTTP kernel de Symfony 8.2.2. Doctrine DBAL et ORM avec DoctrineBundle, le client HTTP de Symfony, un
+cache PSR-6, PSR-3, Symfony Console, Security et Yaml sont facultatifs.
 
 ## Contribuer
 

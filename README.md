@@ -1,5 +1,7 @@
 # phil/api-contract-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/api-contract-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/api-contract-bundle)
+
 **Problem details, replayed idempotent requests, deprecation notices and OpenAPI verification, wired into a Symfony
 application.**
 
@@ -79,7 +81,7 @@ bin/console phil:api-contract:verify --level=strict
 
 ## Requirements
 
-PHP 8.5 or later; `phil/api-contract` 0.1; `psr/clock` 1.0; Symfony 8.2's dependency injection, config, HTTP
+PHP 8.5 or later; `phil/api-contract` 0.1; `psr/clock` 1.0; Symfony 8.2.2's dependency injection, config, HTTP
 foundation and HTTP kernel. Doctrine DBAL and ORM with DoctrineBundle, Symfony's HTTP client, a PSR-6 cache, PSR-3,
 Symfony Console, Security and Yaml are optional.
 
