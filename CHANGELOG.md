@@ -6,6 +6,22 @@ All notable changes to `phil/api-contract-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.9-alpha - 2026-12-22
+
+### Fixed
+
+- `phil:api-contract:verify` accepts an OpenAPI 3.1 or 3.2 document that declares only `webhooks`, and verifies their
+  operations, through `phil/api-contract`; the strict level gains `example-collections`, eighteen rules in all.
+- A `ProblemDetailsResponse` writes the `details` member of its problem as an object, `{}` when it is empty.
+- A deprecation observed is kept for the time set around a change of time, when the clock runs in a timezone that has
+  one: it was an hour off.
+
+### Changed
+
+- The development requirements take `phil/tenancy-bundle` 0.3, the minor version published on 2026-12-18, and no earlier
+  one.
+- Requires `phil/api-contract` 0.2, the minor version released with it, and no earlier one.
+
 ## 0.3.8-alpha - 2026-12-18
 
 ### Security

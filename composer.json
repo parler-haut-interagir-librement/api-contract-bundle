@@ -23,7 +23,7 @@
     "require": {
         "php": ">=8.5",
         "ext-uri": "*",
-        "phil/api-contract": "^0.1@dev",
+        "phil/api-contract": "^0.2@dev",
         "phil/idempotency": "^0.3.2@dev",
         "phil/safe-http": "^0.5.1@dev",
         "psr/clock": "^1.0",
@@ -36,7 +36,7 @@
         "doctrine/dbal": "^4.6",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
-        "phil/tenancy-bundle": "^0.2@dev",
+        "phil/tenancy-bundle": "^0.3@dev",
         "phpunit/phpunit": "^13.4",
         "psr/cache": "^3.0",
         "psr/log": "^3.0",

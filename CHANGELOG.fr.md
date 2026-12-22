@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=5994587214d5f796db5fe0027c5ff83aee524e6c4896563c60f21d67b081ee1c -->
+<!-- phil-dev source-sha256=4f5cbc07bc520d96f9a6921b6fa8628a99176f3ee00278f3542f62989996e90e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `phil/api-contract-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.9-alpha - 2026-12-22
+
+### Corrigé
+
+- `phil:api-contract:verify` accepte un document OpenAPI 3.1 ou 3.2 qui ne déclare que des `webhooks`, et vérifie
+  leurs opérations, par `phil/api-contract`; le niveau strict gagne `example-collections`, dix-huit règles en tout.
+- Un `ProblemDetailsResponse` écrit le membre `details` de son problème comme un objet, `{}` quand il est vide.
+- Une dépréciation observée est gardée pendant le temps prévu autour d'un changement d'heure, quand l'horloge est dans
+  un fuseau qui en a un : l'écart était d'une heure.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/tenancy-bundle` 0.3, la version mineure publiée le 2026-12-18, et
+  aucune plus ancienne.
+- Exige `phil/api-contract` 0.2, la version mineure qui sort avec lui, et aucune plus ancienne.
 
 ## 0.3.8-alpha - 2026-12-18
 
