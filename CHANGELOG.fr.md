@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4f5cbc07bc520d96f9a6921b6fa8628a99176f3ee00278f3542f62989996e90e -->
+<!-- phil-dev source-sha256=0f615ea9ae8ba0fc4ec07f8daa28e9cea8a59bff2a9ba21e7d0ac1ac2e576937 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/api-contract-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.10-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+
+### Sécurité
+
+- Refuse `phil/tenancy-bundle` avant la 0.4.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.3.9-alpha - 2026-12-22
 
