@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0f615ea9ae8ba0fc4ec07f8daa28e9cea8a59bff2a9ba21e7d0ac1ac2e576937 -->
+<!-- phil-dev source-sha256=5d5565f1604cf403924d24f3f63f5080de993ef8a4b50708f24c9a4facba6f99 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/api-contract-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2027-01-01
+
+### Ajouté
+
+- `phil:api-contract:purge-idempotency` supprime de la table les clés d'idempotence expirées, avec les réponses qu'elles
+  gardaient : à planifier, une fois par jour. Voir [Le stockage](doc/fr/idempotency.md#le-stockage).
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/tenancy-bundle` 0.5, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.4.
 
 ## 0.3.10-alpha - 2026-12-26
 

@@ -6,6 +6,18 @@ All notable changes to `phil/api-contract-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2027-01-01
+
+### Added
+
+- `phil:api-contract:purge-idempotency` deletes the expired idempotency keys of the table, with the responses they kept:
+  to schedule, once a day. See [The store](doc/idempotency.md#the-store).
+
+### Changed
+
+- The development requirements accept `phil/tenancy-bundle` 0.5, the minor version its main branch opens, as well as
+  0.4.
+
 ## 0.3.10-alpha - 2026-12-26
 
 ### Changed
